@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0.1 (Python 3.7.2 on win32)" generated="20260320 16:33:29.546" rpa="false" schemaversion="3">
+<suite id="s1" name="Api Tests" source="D:\sourcecode\automate-api\tests\api_tests.robot">
+<kw name="Suite Initialize" type="SETUP">
+<doc>Load config and open Excel file</doc>
+<kw name="Load Config" library="api_keywords">
+<var>${config}</var>
+<var>${base_url}</var>
+<arg>${CONFIG_PATH}</arg>
+<doc>Load config.yaml and return active environment base_url</doc>
+<kw name="Get File" library="OperatingSystem">
+<var>${content}</var>
+<arg>${config_path}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<msg timestamp="20260320 16:33:30.411" level="INFO" html="true">Getting file '&lt;a href="file://D:\sourcecode\automate-api\resources\config\config.yaml"&gt;D:\sourcecode\automate-api\resources\config\config.yaml&lt;/a&gt;'.</msg>
+<msg timestamp="20260320 16:33:30.412" level="INFO">${content} = environments:
+  DEV:
+    base_url: https://jsonplaceholder.typicode.com
+  UAT:
+    base_url: https://jsonplaceholder.typicode.com
+  PROD:
+    base_url: https://jsonplaceholder.typicode.com
+
+active_env...</msg>
+<status status="PASS" starttime="20260320 16:33:30.410" endtime="20260320 16:33:30.412"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${config}</var>
+<arg>yaml.safe_load($content)</arg>
+<arg>modules=yaml</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.416" level="INFO">${config} = {'environments': {'DEV': {'base_url': 'https://jsonplaceholder.typicode.com'}, 'UAT': {'base_url': 'https://jsonplaceholder.typicode.com'}, 'PROD': {'base_url': 'https://jsonplaceholder.typicode.com'}...</msg>
+<status status="PASS" starttime="20260320 16:33:30.412" endtime="20260320 16:33:30.416"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${env_name}</var>
+<arg>${config}[active_environment]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.416" level="INFO">${env_name} = DEV</msg>
+<status status="PASS" starttime="20260320 16:33:30.416" endtime="20260320 16:33:30.416"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${base_url}</var>
+<arg>${config}[environments][${env_name}][base_url]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.416" level="INFO">${base_url} = https://jsonplaceholder.typicode.com</msg>
+<status status="PASS" starttime="20260320 16:33:30.416" endtime="20260320 16:33:30.416"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Active environment: ${env_name} | base_url: ${base_url}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.417" level="INFO">Active environment: DEV | base_url: https://jsonplaceholder.typicode.com</msg>
+<status status="PASS" starttime="20260320 16:33:30.416" endtime="20260320 16:33:30.417"/>
+</kw>
+<return>
+<value>${config}</value>
+<value>${base_url}</value>
+<status status="PASS" starttime="20260320 16:33:30.417" endtime="20260320 16:33:30.417"/>
+</return>
+<msg timestamp="20260320 16:33:30.417" level="INFO">${config} = {'environments': {'DEV': {'base_url': 'https://jsonplaceholder.typicode.com'}, 'UAT': {'base_url': 'https://jsonplaceholder.typicode.com'}, 'PROD': {'base_url': 'https://jsonplaceholder.typicode.com'}...</msg>
+<msg timestamp="20260320 16:33:30.417" level="INFO">${base_url} = https://jsonplaceholder.typicode.com</msg>
+<status status="PASS" starttime="20260320 16:33:30.410" endtime="20260320 16:33:30.417"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${BASE_URL}</arg>
+<arg>${base_url}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20260320 16:33:30.417" level="INFO">${BASE_URL} = https://jsonplaceholder.typicode.com</msg>
+<status status="PASS" starttime="20260320 16:33:30.417" endtime="20260320 16:33:30.417"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${excel_file}</var>
+<arg>${config}[excel][input_file]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.418" level="INFO">${excel_file} = data/api_test_data.xlsx</msg>
+<status status="PASS" starttime="20260320 16:33:30.417" endtime="20260320 16:33:30.418"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${sheet}</var>
+<arg>${config}[excel][sheet_name]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.418" level="INFO">${sheet} = TestCases</msg>
+<status status="PASS" starttime="20260320 16:33:30.418" endtime="20260320 16:33:30.418"/>
+</kw>
+<kw name="Open Excel" library="ExcelHelper">
+<arg>${excel_file}</arg>
+<arg>${sheet}</arg>
+<msg timestamp="20260320 16:33:30.429" level="INFO">Opened Excel: D:\sourcecode\automate-api\data\api_test_data.xlsx, sheet: TestCases, rows: 1</msg>
+<status status="PASS" starttime="20260320 16:33:30.418" endtime="20260320 16:33:30.430"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Suite initialized with base_url: ${base_url}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.430" level="INFO">Suite initialized with base_url: https://jsonplaceholder.typicode.com</msg>
+<status status="PASS" starttime="20260320 16:33:30.430" endtime="20260320 16:33:30.430"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.410" endtime="20260320 16:33:30.430"/>
+</kw>
+<test id="s1-t1" name="Run All API Test Cases From Excel" line="10">
+<kw name="Get Test Count" library="ExcelHelper">
+<var>${count}</var>
+<msg timestamp="20260320 16:33:30.432" level="INFO">${count} = 1</msg>
+<status status="PASS" starttime="20260320 16:33:30.432" endtime="20260320 16:33:30.432"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Total test cases found: ${count}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.436" level="INFO">Total test cases found: 1</msg>
+<status status="PASS" starttime="20260320 16:33:30.436" endtime="20260320 16:33:30.436"/>
+</kw>
+<for flavor="IN RANGE">
+<var>${index}</var>
+<value>${count}</value>
+<iter>
+<var name="${index}">0</var>
+<kw name="Get Test Data" library="ExcelHelper">
+<var>${data}</var>
+<arg>${index}</arg>
+<doc>Return a dictionary for the test case at the given 0-based index.</doc>
+<msg timestamp="20260320 16:33:30.437" level="INFO">${data} = {'test_name': 'healthcheck', 'base_url': 'https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1', 'endpoint': '/healthcheck', 'method': 'GET', 'headers': '{"Content-Type": "application/json", ...</msg>
+<status status="PASS" starttime="20260320 16:33:30.437" endtime="20260320 16:33:30.437"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_name}</var>
+<arg>${data}[test_name]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.437" level="INFO">${test_name} = healthcheck</msg>
+<status status="PASS" starttime="20260320 16:33:30.437" endtime="20260320 16:33:30.437"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>--- Running [${index}]: ${test_name} ---</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.438" level="INFO">--- Running [0]: healthcheck ---</msg>
+<status status="PASS" starttime="20260320 16:33:30.438" endtime="20260320 16:33:30.438"/>
+</kw>
+<kw name="Execute API Test Case" library="api_keywords">
+<var>${status}</var>
+<var>${body}</var>
+<var>${result}</var>
+<var>${error}</var>
+<arg>index=${index}</arg>
+<arg>config_base_url=${BASE_URL}</arg>
+<doc>Execute a single API test case from Excel row data</doc>
+<kw name="Get Test Data" library="ExcelHelper">
+<var>${data}</var>
+<arg>${index}</arg>
+<doc>Return a dictionary for the test case at the given 0-based index.</doc>
+<msg timestamp="20260320 16:33:30.439" level="INFO">${data} = {'test_name': 'healthcheck', 'base_url': 'https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1', 'endpoint': '/healthcheck', 'method': 'GET', 'headers': '{"Content-Type": "application/json", ...</msg>
+<status status="PASS" starttime="20260320 16:33:30.438" endtime="20260320 16:33:30.439"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_name}</var>
+<arg>${data}[test_name]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.439" level="INFO">${test_name} = healthcheck</msg>
+<status status="PASS" starttime="20260320 16:33:30.439" endtime="20260320 16:33:30.439"/>
+</kw>
+<kw name="Set Variable If" library="BuiltIn">
+<var>${base_url}</var>
+<arg>'${data}[base_url]' != ''</arg>
+<arg>${data}[base_url]</arg>
+<arg>${config_base_url}</arg>
+<doc>Sets variable based on the given condition.</doc>
+<msg timestamp="20260320 16:33:30.439" level="INFO">${base_url} = https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1</msg>
+<status status="PASS" starttime="20260320 16:33:30.439" endtime="20260320 16:33:30.440"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${endpoint}</var>
+<arg>${data}[endpoint]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.440" level="INFO">${endpoint} = /healthcheck</msg>
+<status status="PASS" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.440"/>
+</kw>
+<kw name="Convert To Upper Case" library="String">
+<var>${method}</var>
+<arg>${data}[method]</arg>
+<doc>Converts string to upper case.</doc>
+<msg timestamp="20260320 16:33:30.440" level="INFO">${method} = GET</msg>
+<status status="PASS" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.440"/>
+</kw>
+<kw name="Parse Json Safe" library="api_keywords">
+<var>${headers}</var>
+<arg>${data}[headers]</arg>
+<doc>Safely parse a JSON string; returns empty dict on failure</doc>
+<kw name="Evaluate" library="BuiltIn">
+<var>${is_empty}</var>
+<arg>not $json_string or str($json_string).strip() == '' or str($json_string) == 'None'</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.440" level="INFO">${is_empty} = False</msg>
+<status status="PASS" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.440"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_empty}">
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${result}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.440"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.440"/>
+</return>
+<status status="NOT RUN" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.441"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.441"/>
+</if>
+<try>
+<branch type="TRY">
+<kw name="Evaluate" library="BuiltIn">
+<var>${result}</var>
+<arg>json.loads($json_string)</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.441" level="INFO">${result} = {'Content-Type': 'application/json', 'Accept-Language': 'th'}</msg>
+<status status="PASS" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="PASS" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</return>
+<status status="PASS" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</branch>
+<branch type="EXCEPT" variable="${err}">
+<kw name="Log" library="BuiltIn">
+<arg>JSON parse failed: ${err} | raw: ${json_string}</arg>
+<arg>WARN</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${result}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</return>
+<status status="NOT RUN" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.441" endtime="20260320 16:33:30.441"/>
+</try>
+<msg timestamp="20260320 16:33:30.442" level="INFO">${headers} = {'Content-Type': 'application/json', 'Accept-Language': 'th'}</msg>
+<status status="PASS" starttime="20260320 16:33:30.440" endtime="20260320 16:33:30.442"/>
+</kw>
+<kw name="Parse Json Safe" library="api_keywords">
+<var>${payload}</var>
+<arg>${data}[payload]</arg>
+<doc>Safely parse a JSON string; returns empty dict on failure</doc>
+<kw name="Evaluate" library="BuiltIn">
+<var>${is_empty}</var>
+<arg>not $json_string or str($json_string).strip() == '' or str($json_string) == 'None'</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.442" level="INFO">${is_empty} = True</msg>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.442"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_empty}">
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${result}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20260320 16:33:30.442" level="INFO">${result} = {}</msg>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.442"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.442"/>
+</return>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.442"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.442"/>
+</if>
+<try>
+<branch type="TRY">
+<kw name="Evaluate" library="BuiltIn">
+<var>${result}</var>
+<arg>json.loads($json_string)</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.444"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</return>
+<status status="NOT RUN" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.444"/>
+</branch>
+<branch type="EXCEPT" variable="${err}">
+<kw name="Log" library="BuiltIn">
+<arg>JSON parse failed: ${err} | raw: ${json_string}</arg>
+<arg>WARN</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${result}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</return>
+<status status="NOT RUN" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</branch>
+<status status="NOT RUN" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.444"/>
+</try>
+<msg timestamp="20260320 16:33:30.444" level="INFO">${payload} = {}</msg>
+<status status="PASS" starttime="20260320 16:33:30.442" endtime="20260320 16:33:30.444"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${expected_status}</var>
+<arg>${data}[expected_status]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.444" level="INFO">${expected_status} = 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.444" endtime="20260320 16:33:30.444"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${expected_response}</var>
+<arg>${data}[expected_response]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.445" level="INFO">${expected_response} = I'm fines</msg>
+<status status="PASS" starttime="20260320 16:33:30.445" endtime="20260320 16:33:30.445"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>========== Test: ${test_name} ==========</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.445" level="INFO">========== Test: healthcheck ==========</msg>
+<status status="PASS" starttime="20260320 16:33:30.445" endtime="20260320 16:33:30.445"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${method} ${base_url}${endpoint}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.446" level="INFO">GET https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1/healthcheck</msg>
+<status status="PASS" starttime="20260320 16:33:30.445" endtime="20260320 16:33:30.446"/>
+</kw>
+<kw name="Call API Dynamically" library="api_keywords">
+<var>${status}</var>
+<var>${body}</var>
+<var>${error}</var>
+<arg>base_url=${base_url}</arg>
+<arg>endpoint=${endpoint}</arg>
+<arg>method=${method}</arg>
+<arg>headers=${headers}</arg>
+<arg>payload=${payload}</arg>
+<doc>Dynamically call API based on method, endpoint, headers, payload</doc>
+<kw name="Set Variable" library="BuiltIn">
+<var>${status}</var>
+<arg>${EMPTY}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.447" level="INFO">${status} = </msg>
+<status status="PASS" starttime="20260320 16:33:30.447" endtime="20260320 16:33:30.447"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${body}</var>
+<arg>${EMPTY}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.448" level="INFO">${body} = </msg>
+<status status="PASS" starttime="20260320 16:33:30.447" endtime="20260320 16:33:30.448"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error}</var>
+<arg>${EMPTY}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.449" level="INFO">${error} = </msg>
+<status status="PASS" starttime="20260320 16:33:30.448" endtime="20260320 16:33:30.449"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Create Session" library="RequestsLibrary">
+<arg>api_session</arg>
+<arg>${base_url}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<msg timestamp="20260320 16:33:30.449" level="INFO">Creating Session using : alias=api_session, url=https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<status status="PASS" starttime="20260320 16:33:30.449" endtime="20260320 16:33:30.449"/>
+</kw>
+<if>
+<branch type="IF" condition="'${method}' == 'GET'">
+<kw name="GET On Session" library="RequestsLibrary">
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<msg timestamp="20260320 16:33:30.538" level="INFO">GET Request : url=https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1/healthcheck 
+ path_url=/group-hr-re-api/api/v1/healthcheck 
+ headers={'User-Agent': 'python-requests/2.31.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Accept-Language': 'th'} 
+ body=None 
+ </msg>
+<msg timestamp="20260320 16:33:30.538" level="INFO">GET Response : url=https://staging2.tokiomarinelife.co.th/group-hr-re-api/api/v1/healthcheck 
+ status=200, reason=OK 
+ headers={'Transfer-Encoding': 'chunked', 'Content-Type': 'text/plain; charset=utf-8', 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding', 'api-supported-versions': '1.0', 'X-Rate-Limit-Limit': '1m', 'X-Rate-Limit-Remaining': '77', 'X-Rate-Limit-Reset': '2026-03-20T09:33:46.1792398Z', 'Date': 'Fri, 20 Mar 2026 09:33:30 GMT'} 
+ body=I'm fine 
+ </msg>
+<msg timestamp="20260320 16:33:30.539" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20260320 16:33:30.450" endtime="20260320 16:33:30.539"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.450" endtime="20260320 16:33:30.539"/>
+</branch>
+<branch type="ELSE IF" condition="'${method}' == 'POST'">
+<kw name="POST On Session" library="RequestsLibrary">
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.539" endtime="20260320 16:33:30.539"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.539" endtime="20260320 16:33:30.539"/>
+</branch>
+<branch type="ELSE IF" condition="'${method}' == 'PUT'">
+<kw name="PUT On Session" library="RequestsLibrary">
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.539" endtime="20260320 16:33:30.540"/>
+</branch>
+<branch type="ELSE IF" condition="'${method}' == 'DELETE'">
+<kw name="DELETE On Session" library="RequestsLibrary">
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</branch>
+<branch type="ELSE IF" condition="'${method}' == 'PATCH'">
+<kw name="PATCH On Session" library="RequestsLibrary">
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a PATCH request on a previously created HTTP Session.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</branch>
+<branch type="ELSE">
+<kw name="Fail" library="BuiltIn">
+<arg>Unsupported HTTP method: ${method}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.540"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.450" endtime="20260320 16:33:30.540"/>
+</if>
+<kw name="Convert To String" library="BuiltIn">
+<var>${status}</var>
+<arg>${response.status_code}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.541" level="INFO">${status} = 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.540" endtime="20260320 16:33:30.541"/>
+</kw>
+<kw name="Convert To String" library="BuiltIn">
+<var>${body}</var>
+<arg>${response.text}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.542" level="INFO">${body} = I'm fine</msg>
+<status status="PASS" starttime="20260320 16:33:30.541" endtime="20260320 16:33:30.542"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Response Status: ${status}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.542" level="INFO">Response Status: 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.542"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.449" endtime="20260320 16:33:30.542"/>
+</branch>
+<branch type="EXCEPT" variable="${err}">
+<kw name="Set Variable" library="BuiltIn">
+<var>${error}</var>
+<arg>${err}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.542"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>API call failed: ${err}</arg>
+<arg>ERROR</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.542"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.542"/>
+</branch>
+<branch type="FINALLY">
+<kw name="Delete All Sessions" library="RequestsLibrary">
+<doc>Removes all the session objects</doc>
+<msg timestamp="20260320 16:33:30.542" level="INFO">Deleting All Sessions</msg>
+<status status="PASS" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.544"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.542" endtime="20260320 16:33:30.544"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.449" endtime="20260320 16:33:30.544"/>
+</try>
+<return>
+<value>${status}</value>
+<value>${body}</value>
+<value>${error}</value>
+<status status="PASS" starttime="20260320 16:33:30.544" endtime="20260320 16:33:30.544"/>
+</return>
+<msg timestamp="20260320 16:33:30.544" level="INFO">${status} = 200</msg>
+<msg timestamp="20260320 16:33:30.544" level="INFO">${body} = I'm fine</msg>
+<msg timestamp="20260320 16:33:30.544" level="INFO">${error} = </msg>
+<status status="PASS" starttime="20260320 16:33:30.446" endtime="20260320 16:33:30.544"/>
+</kw>
+<kw name="Validate Response" library="api_keywords">
+<var>${result}</var>
+<arg>actual_status=${status}</arg>
+<arg>expected_status=${expected_status}</arg>
+<arg>response_body=${body}</arg>
+<arg>expected_response=${expected_response}</arg>
+<arg>error=${error}</arg>
+<doc>Validate actual response against expected values</doc>
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_result}</var>
+<arg>PASS</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.545" level="INFO">${test_result} = PASS</msg>
+<status status="PASS" starttime="20260320 16:33:30.545" endtime="20260320 16:33:30.545"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error_message}</var>
+<arg>${EMPTY}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.546" level="INFO">${error_message} = </msg>
+<status status="PASS" starttime="20260320 16:33:30.545" endtime="20260320 16:33:30.546"/>
+</kw>
+<if>
+<branch type="IF" condition="$error != ''">
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_result}</var>
+<arg>FAIL</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error_message}</var>
+<arg>API Error: ${error}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>&amp;{early_result}</var>
+<arg>test_result=${test_result}</arg>
+<arg>error_message=${error_message}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</kw>
+<return>
+<value>&amp;{early_result}</value>
+<status status="NOT RUN" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</return>
+<status status="NOT RUN" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</if>
+<kw name="Convert To String" library="BuiltIn">
+<var>${expected_str}</var>
+<arg>${expected_status}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.546" level="INFO">${expected_str} = 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.546" endtime="20260320 16:33:30.546"/>
+</kw>
+<kw name="Convert To String" library="BuiltIn">
+<var>${actual_str}</var>
+<arg>${actual_status}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.547" level="INFO">${actual_str} = 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</kw>
+<if>
+<branch type="IF" condition="$actual_str != $expected_str">
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_result}</var>
+<arg>FAIL</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error_message}</var>
+<arg>Status mismatch: expected ${expected_str}, got ${actual_str}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</if>
+<kw name="Evaluate" library="BuiltIn">
+<var>${has_expected}</var>
+<arg>len($expected_response) &gt; 0 if $expected_response else False</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.547" level="INFO">${has_expected} = True</msg>
+<status status="PASS" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.547"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_expected} and $test_result == 'PASS'">
+<try>
+<branch type="TRY">
+<kw name="Evaluate" library="BuiltIn">
+<var>${expected_json}</var>
+<arg>json.loads($expected_response)</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.548" level="FAIL">Evaluating expression 'json.loads($expected_response)' failed: JSONDecodeError: Expecting value: line 1 column 1 (char 0)</msg>
+<status status="FAIL" starttime="20260320 16:33:30.548" endtime="20260320 16:33:30.550"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${actual_json}</var>
+<arg>json.loads($response_body)</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</kw>
+<kw name="Validate Expected Fields" library="api_keywords">
+<var>${match}</var>
+<arg>${expected_json}</arg>
+<arg>${actual_json}</arg>
+<doc>Check that all keys in expected exist in actual with matching values</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${match}[is_match]">
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_result}</var>
+<arg>FAIL</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error_message}</var>
+<arg>Response mismatch: ${match}[details]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</kw>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</branch>
+<status status="NOT RUN" starttime="20260320 16:33:30.550" endtime="20260320 16:33:30.550"/>
+</if>
+<status status="FAIL" starttime="20260320 16:33:30.548" endtime="20260320 16:33:30.551"/>
+</branch>
+<branch type="EXCEPT" variable="${parse_err}">
+<kw name="Convert To String" library="BuiltIn">
+<var>${body_str}</var>
+<arg>${response_body}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.551" level="INFO">${body_str} = I'm fine</msg>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.551"/>
+</kw>
+<kw name="Convert To String" library="BuiltIn">
+<var>${exp_str}</var>
+<arg>${expected_response}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<msg timestamp="20260320 16:33:30.551" level="INFO">${exp_str} = I'm fines</msg>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.551"/>
+</kw>
+<kw name="Evaluate" library="BuiltIn">
+<var>${contains}</var>
+<arg>$exp_str in $body_str</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20260320 16:33:30.551" level="INFO">${contains} = False</msg>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.551"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${contains}">
+<kw name="Set Variable" library="BuiltIn">
+<var>${test_result}</var>
+<arg>FAIL</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.552" level="INFO">${test_result} = FAIL</msg>
+<status status="PASS" starttime="20260320 16:33:30.552" endtime="20260320 16:33:30.552"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${error_message}</var>
+<arg>Response does not contain expected text: ${expected_response}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260320 16:33:30.552" level="INFO">${error_message} = Response does not contain expected text: I'm fines</msg>
+<status status="PASS" starttime="20260320 16:33:30.552" endtime="20260320 16:33:30.552"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.552"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.552"/>
+</if>
+<status status="PASS" starttime="20260320 16:33:30.551" endtime="20260320 16:33:30.552"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.548" endtime="20260320 16:33:30.552"/>
+</try>
+<status status="PASS" starttime="20260320 16:33:30.548" endtime="20260320 16:33:30.552"/>
+</branch>
+<status status="PASS" starttime="20260320 16:33:30.547" endtime="20260320 16:33:30.552"/>
+</if>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>&amp;{dict_result}</var>
+<arg>test_result=${test_result}</arg>
+<arg>error_message=${error_message}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20260320 16:33:30.552" level="INFO">&amp;{dict_result} = { test_result=FAIL | error_message=Response does not contain expected text: I'm fines }</msg>
+<status status="PASS" starttime="20260320 16:33:30.552" endtime="20260320 16:33:30.552"/>
+</kw>
+<return>
+<value>&amp;{dict_result}</value>
+<status status="PASS" starttime="20260320 16:33:30.552" endtime="20260320 16:33:30.552"/>
+</return>
+<msg timestamp="20260320 16:33:30.552" level="INFO">${result} = {'test_result': 'FAIL', 'error_message': "Response does not contain expected text: I'm fines"}</msg>
+<status status="PASS" starttime="20260320 16:33:30.544" endtime="20260320 16:33:30.552"/>
+</kw>
+<return>
+<value>${status}</value>
+<value>${body}</value>
+<value>${result}[test_result]</value>
+<value>${result}[error_message]</value>
+<status status="PASS" starttime="20260320 16:33:30.552" endtime="20260320 16:33:30.554"/>
+</return>
+<msg timestamp="20260320 16:33:30.554" level="INFO">${status} = 200</msg>
+<msg timestamp="20260320 16:33:30.554" level="INFO">${body} = I'm fine</msg>
+<msg timestamp="20260320 16:33:30.554" level="INFO">${result} = FAIL</msg>
+<msg timestamp="20260320 16:33:30.554" level="INFO">${error} = Response does not contain expected text: I'm fines</msg>
+<status status="PASS" starttime="20260320 16:33:30.438" endtime="20260320 16:33:30.554"/>
+</kw>
+<kw name="Write Result" library="ExcelHelper">
+<arg>${index}</arg>
+<arg>${status}</arg>
+<arg>${body}</arg>
+<arg>${result}</arg>
+<arg>${error}</arg>
+<status status="PASS" starttime="20260320 16:33:30.554" endtime="20260320 16:33:30.554"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Result: ${result} | Status: ${status}</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.554" level="INFO">Result: FAIL | Status: 200</msg>
+<status status="PASS" starttime="20260320 16:33:30.554" endtime="20260320 16:33:30.554"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${result}' == 'FAIL'</arg>
+<arg>Log</arg>
+<arg>FAILED: ${test_name} - ${error}</arg>
+<arg>WARN</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Log" library="BuiltIn">
+<arg>FAILED: ${test_name} - ${error}</arg>
+<arg>WARN</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.555" level="WARN">FAILED: healthcheck - Response does not contain expected text: I'm fines</msg>
+<status status="PASS" starttime="20260320 16:33:30.555" endtime="20260320 16:33:30.555"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.555" endtime="20260320 16:33:30.556"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.437" endtime="20260320 16:33:30.556"/>
+</iter>
+<status status="PASS" starttime="20260320 16:33:30.437" endtime="20260320 16:33:30.556"/>
+</for>
+<kw name="Save Excel" library="ExcelHelper">
+<msg timestamp="20260320 16:33:30.571" level="INFO">Saved Excel: D:\sourcecode\automate-api\data\api_test_data.xlsx</msg>
+<status status="PASS" starttime="20260320 16:33:30.556" endtime="20260320 16:33:30.571"/>
+</kw>
+<doc>Read all test cases from Excel and execute them dynamically</doc>
+<status status="PASS" starttime="20260320 16:33:30.430" endtime="20260320 16:33:30.572"/>
+</test>
+<kw name="Suite Cleanup" type="TEARDOWN">
+<doc>Save and close Excel</doc>
+<kw name="Run Keyword And Ignore Error" library="BuiltIn">
+<arg>Save Excel</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<kw name="Save Excel" library="ExcelHelper">
+<msg timestamp="20260320 16:33:30.590" level="INFO">Saved Excel: D:\sourcecode\automate-api\data\api_test_data.xlsx</msg>
+<status status="PASS" starttime="20260320 16:33:30.573" endtime="20260320 16:33:30.590"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.573" endtime="20260320 16:33:30.590"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" library="BuiltIn">
+<arg>Close Excel</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<kw name="Close Excel" library="ExcelHelper">
+<status status="PASS" starttime="20260320 16:33:30.591" endtime="20260320 16:33:30.591"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.590" endtime="20260320 16:33:30.591"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Suite cleanup complete</arg>
+<arg>INFO</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260320 16:33:30.591" level="INFO">Suite cleanup complete</msg>
+<status status="PASS" starttime="20260320 16:33:30.591" endtime="20260320 16:33:30.591"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:30.573" endtime="20260320 16:33:30.592"/>
+</kw>
+<status status="PASS" starttime="20260320 16:33:29.547" endtime="20260320 16:33:30.592"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Api Tests">Api Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg timestamp="20260320 16:33:30.555" level="WARN">FAILED: healthcheck - Response does not contain expected text: I'm fines</msg>
+</errors>
+</robot>

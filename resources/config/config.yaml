@@ -1,0 +1,16 @@
+environments:
+  DEV:
+    base_url: https://jsonplaceholder.typicode.com
+  UAT:
+    base_url: https://jsonplaceholder.typicode.com
+  PROD:
+    base_url: https://jsonplaceholder.typicode.com
+
+active_environment: DEV
+
+excel:
+  input_file: data/api_test_data.xlsx
+  sheet_name: TestCases
+
+logging:
+  level: INFO
